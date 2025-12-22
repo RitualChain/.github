@@ -15,13 +15,16 @@
 Bring any external data on-chain with zero middleware, no servers, no oracles.
 Your smart contract becomes a universal integrator.
 
-```md
-┌────────────────┐        ┌────────────────┐        ┌────────────────────┐
-│  Smart Contract │──call──>  TEE Executor  │──req──>  External API       │
-└────────────────┘        └────────────────┘        └────────────────────┘
-          ▲                        │                        │
-          │                        ▼                        │
-          └────── attested result ─┘<── response ───────────┘
+```mermaid
+flowchart LR
+    SC[Smart Contract]
+    TEE[TEE Executor]
+    API[External API]
+
+    SC -- call --> TEE
+    TEE -- request --> API
+    API -- response --> TEE
+    TEE -- attested result --> SC
 ```
 
 On-chain logic now has access to real-world data — _instantly_.
@@ -35,23 +38,19 @@ On-chain logic now has access to real-world data — _instantly_.
 Set your contract to execute every N blocks, hours, or days — without running a keeper or server.
 Build systems that move on their own.
 
-```
-User registers schedule
-        │
-        ▼
-┌────────────────┐
-│   Scheduler    │
-└────────────────┘
-        │ (every N blocks)
-        ▼
-┌────────────────┐
-│   Contract     │─── performs ritual logic → emits events, triggers next steps
-└────────────────┘
+```mermaid
+graph LR
+    A[User registers schedule]
+    A --> B[Scheduler]
+    B -->|every N blocks| C[Contract]
+    C --> D[Performs Ritual Logic]
+    D --> E[Emits Events]
+    E --> F[Triggers Next Step]
 ```
 
 Your code becomes self-animating.
 
-> Not just smart contracts — living automata.
+> _Not just smart contracts — living automata._
 
 ---
 
@@ -59,24 +58,21 @@ Your code becomes self-animating.
 
 Combine `HTTP Calls` + `AI Inference` + `Schedules` to build autonomous, self-updating, self-triggering applications.
 
-```
-[Scheduled Trigger]
-         │
-         ▼
-┌─────────────────────────┐
-│      Your Contract      │
-├─────────────────────────┤
-│ 1. Fetch data (HTTP)    │ → gets any API response
-│ 2. Parse JSON (JQ)       │ → extract exactly what you need
-│ 3. Think (LLM/ONNX)      │ → generate decisions or predictions
-│ 4. Act + Reschedule      │ → create next ritual step
-└─────────────────────────┘
-         │
-         ▼
-   Next Scheduled Call
+```mermaid
+graph TD
+    A[Scheduled Trigger]
+    A --> B[Smart Contract Core]
+
+    B -->|HTTP Call | C[TEE Executor]
+    C -->|JQ Parsing | D[Structured Data]
+
+    D -->|LLM / ONNX | E[Inference Engine]
+
+    E -->|State Update + Schedule | F[Ritual Logic]
+    F --> G[Next Scheduled Ritual]
 ```
 
-> This is how you build systems that feel impossible on traditional chains.
+> _This is how you build systems that feel impossible on traditional chains._
 
 ---
 
@@ -87,7 +83,7 @@ Combine `HTTP Calls` + `AI Inference` + `Schedules` to build autonomous, self-up
 - **Design Patterns** for async execution + cross-primitive composition
 - Solidity + TypeScript examples for the Ritual SDK
 
-> Everything is engineered to get you from idea → deployed intelligent application in minutes.
+> _Everything is engineered to get you from idea → deployed intelligent application in minutes._
 
 ---
 
