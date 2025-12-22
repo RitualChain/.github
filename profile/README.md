@@ -1,90 +1,107 @@
-## RitualChain | Builder’s Grimoire for Intelligent On-Chain Systems
+# RitualChain | Builder’s Grimoire for Intelligent On-Chain Systems
 
-`RitualChain` is the official home for AI-native smart contract patterns, data-connected workflows, and time-orchestrated on-chain automation on the Ritual Network. Inside this org you’ll find the following and so much more:
-- Practical, modular, starter kits with troubleshooting guides and workflows
-- Example contracts (“spells”)
-- DevRel demos + office hours code examples and workshops
-- Patterns for LLM inference, HTTP calls, async flows, JSON parsing, signature verification, and scheduled rituals.
+**RitualChain** is the official home for building **AI-native, data-connected, and time-orchestrated smart contracts** on the Ritual Network.
 
-> _If you’re here, you’re already a builder-mage and these repositories are your spellbooks._
+This organization is where intelligent on-chain systems are designed, tested, and shared — from autonomous agents to verifiable data pipelines and self-executing workflows.
+
+> _If you're here, you're already a manifester, and these repositories are your spellbooks. Keep them close, for with this code, you can unlock a universe of possibilities._
 
 ---
 
-### HTTP Calls: Our Data Conduit Spell
+## What You’ll Find Here
 
-Bring any external data on-chain with zero middleware, no servers, no oracles.
-Your smart contract becomes a universal integrator.
+Inside this GitHub organization you’ll find practical, production-oriented resources, including:
 
-```mermaid
-flowchart LR
-    SC[Smart Contract]
-    TEE[TEE Executor]
-    API[External API]
+- **Starter kits** with real workflows and troubleshooting
+- **Example contracts (“spells”)** showcasing Ritual primitives
+- **DevRel demos** from office hours, workshops, and talks
+- **Design patterns** for composing async execution
+- Reference implementations for:
+  - LLM inference
+  - HTTP calls
+  - JSON parsing
+  - Signature verification
+  - Scheduled transactions
+  - Agent loops and automation
 
-    SC -- call --> TEE
-    TEE -- request --> API
-    API -- response --> TEE
-    TEE -- attested result --> SC
-```
+Everything here is engineered to move you from **idea → deployed intelligent application** as fast as possible.
 
-On-chain logic now has access to real-world data — _instantly_.
-
-> One line of Solidity. Infinite data. No extra lift.
 
 ---
 
-### Scheduled Transactions: Ritual's Native Automation
+## What Makes Ritual Different? ❖
 
-Set your contract to execute every N blocks, hours, or days — without running a keeper or server.
-Build systems that move on their own.
+### Smart Contracts with Compute
+Ritual extends the EVM with **EVM++**, enabling smart contracts to natively access:
 
-```mermaid
-graph LR
-    A[User registers schedule]
-    A --> B[Scheduler]
-    B -->|every N blocks| C[Contract]
-    C --> D[Performs Ritual Logic]
-    D --> E[Emits Events]
-    E --> F[Triggers Next Step]
-```
+- Verifiable HTTP and API calls
+- LLM and ONNX inference
+- Secure execution via TEEs
+- JSON parsing and transformation
+- Signature verification beyond secp256k1
 
-Your code becomes self-animating.
-
-> _Not just smart contracts — living automata._
+> **Contracts become integrators**: _Ø middleware, Ø oracles, Ø off-chain glue_
 
 ---
 
-### Composing the Arcana: Data + AI + Time
+### Execute Once, Verify Many
+Ritual separates **execution** from **coordination**:
 
-Combine `HTTP Calls` + `AI Inference` + `Schedules` to build autonomous, self-updating, self-triggering applications.
+- **Resonance** prices and routes heterogeneous compute through a market mechanism
+- **Symphony** coordinates execution and verification so heavy work runs once — not on every node
 
-```mermaid
-graph TD
-    A[Scheduled Trigger]
-    A --> B[Smart Contract Core]
-
-    B -->|HTTP Call | C[TEE Executor]
-    C -->|JQ Parsing | D[Structured Data]
-
-    D -->|LLM / ONNX | E[Inference Engine]
-
-    E -->|State Update + Schedule | F[Ritual Logic]
-    F --> G[Next Scheduled Ritual]
-```
-
-> _This is how you build systems that feel impossible on traditional chains._
+This makes AI, ZK, and complex compute viable on-chain without sacrificing verifiability.
 
 ---
 
-### What Lives in This Organization?
-- **Starter Kits** for AI agents, oracles, scheduled workflows
-- **Reference Implementations** for every Ritual precompile
-- **Full DevRel Demos** used in workshops & office hours
-- **Design Patterns** for async execution + cross-primitive composition
-- Solidity + TypeScript examples for the Ritual SDK
+### Native Automation (No Keepers Required)
+Ritual includes **built-in scheduled transactions**:
 
-> _Everything is engineered to get you from idea → deployed intelligent application in minutes._
+- Execute logic every N blocks, hours, or days
+- Top-of-block inclusion
+- No external bots or cron servers
+- Fully composable with AI and data calls
+
+Your contracts don’t wait for users — they act on their own.
+
+> Not just smart contracts... **onchain automata**
 
 ---
 
-**Additional Resources**: [links.ritual.tools](https://links.ritual.tools)
+### Composable Intelligence: Data × AI × Time
+The real power of Ritual comes from composition.
+
+Developers routinely combine:
+- HTTP calls for real-world data
+- JSON parsing for structure
+- AI inference for reasoning
+- Scheduling for autonomy
+
+The result is systems that **observe**, **decide**, and **act** — entirely on-chain, with full provenance.
+
+This design space is effectively impossible on traditional chains.
+
+---
+
+## What Can You Build?
+
+- Autonomous on-chain agents
+- AI-driven DeFi protocols
+- Verifiable Web2 → Web3 adapters
+- Keeperless maintenance and monitoring systems
+- Cross-chain orchestration logic
+- Model-driven governance and automation
+- Intelligent oracles without oracle networks
+
+If your application needs **reasoning, automation, or external data**, Ritual was built for it.
+
+---
+
+## Getting Started
+
+- 📘 **Documentation:** https://shrine-docs.mintlify.io  
+- 🚀 **Quickstart:** Deploy your first Ritual contract in minutes  
+- 💧 **Faucet:** https://faucet.ritual.network  
+- 🧰 **SDK:**  
+  ```bash
+  npm install @ritual-foundation/sdk
